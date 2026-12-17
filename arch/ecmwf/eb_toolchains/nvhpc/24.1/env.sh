@@ -3,7 +3,12 @@
 # Store tracing and disable (module is *way* too verbose)
 { tracing_=${-//[^x]/}; set +x; } 2>/dev/null
 
+toload=""
 module_load() {
+  echo "+ module load $*"
+  toload="$toload $*"
+}
+module_load_now() {
   echo "+ module load $*"
   module load $*
 }
@@ -23,7 +28,6 @@ module_purge() {
 module use /perm/rdci/easybuild/installed_apps/modules/all
 
 module_load NVHPC/24.1-CUDA-12.3.0
-module_load ecbuild/3.7.0
 
 export FC=nvfortran
 export CC=nvc
@@ -47,6 +51,9 @@ if [[ ${IFS_RUNTIME_ENV:-unset} == "unset" ]]; then
   module_load OpenBLAS/0.3.24-GCC-12.3.0
 fi
 
+# run all the module loads in one go:
+module load $toload
+
 # Setting required for bit reproducibility with Intel MKL:
 export MKL_CBWR=AUTO,STRICT
 
@@ -56,4 +63,7 @@ export LD_RUN_PATH=$LD_LIBRARY_PATH
 # Restore tracing to stored setting
 { if [[ -n "$tracing_" ]]; then set -x; else set +x; fi } 2>/dev/null
 
+export NVHPC=/perm/rdci/easybuild/installed_apps/software/NVHPC/24.1-CUDA-12.3.0/Linux_x86_64/24.1
 
+export EC_COMPILER_FAMILY=NVHPC
+export EC_COMPILER_VERSION=24.1

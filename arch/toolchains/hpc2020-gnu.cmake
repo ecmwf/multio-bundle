@@ -2,16 +2,20 @@
 # COMMON FLAGS
 ####################################################################
 
+
 # NB: These are never used by ifs-source
 
-set(ECBUILD_Fortran_FLAGS "-fconvert=big-endian")
+set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -std=gnu17 -march=native")
+
+set(ECBUILD_Fortran_FLAGS "-march=native")
+set(ECBUILD_Fortran_FLAGS "${ECBUILD_Fortran_FLAGS} -fconvert=big-endian")
 set(ECBUILD_Fortran_FLAGS "${ECBUILD_Fortran_FLAGS} -ffree-line-length-none")
 set(ECBUILD_Fortran_FLAGS "${ECBUILD_Fortran_FLAGS} -fbacktrace")
 set(ECBUILD_Fortran_FLAGS "${ECBUILD_Fortran_FLAGS} -ffpe-trap=invalid,overflow,zero")
 
 set(ECBUILD_Fortran_FLAGS_BIT "-g -O2")
-set(ECBUILD_C_FLAGS_BIT "-g -O2")
-set(ECBUILD_CXX_FLAGS_BIT "-g -O2")
+set(ECBUILD_C_FLAGS_BIT "-g -O2 -std=gnu17 -march=native")
+set(ECBUILD_CXX_FLAGS_BIT "-g -O2 -march=native")
 
 # If a Python interpreter is already visible on PATH when the toolchain file is
 # loaded, set hints to use that version.
