@@ -38,7 +38,6 @@ module_load LUMI/24.03
 module_load partition/C
 module_load cpeCray/24.03
 module_load cray-mpich/8.1.29
-module_load libaec/1.0.6-cpeCray-24.03
 module_load craype-x86-milan
 if [[ ${IFS_RUNTIME_ENV:-unset} == "unset" ]]; then
   module_load Eigen/3.4
@@ -72,6 +71,12 @@ module_unload craype-accel-host
 export FFTW_ROOT=${_FFTW_ROOT}
 export HDF5_ROOT=${_HDF5_ROOT}
 export NETCDF_ROOT=${_NETCDF_ROOT}
+
+# For 24.03, no libaec version is centrally installed that's accepted by
+# ecCodes (which needs libaec 1.1.4 at least). We've installed a custom libaec
+# module to keep Cray 17 alive for now.
+module use /projappl/project_465000527/models/ifs/software/EB/modules/LUMI/24.03/partition/C/
+module_load libaec/1.1.4-cpeCray-24.03
 
 # Export environment variable3s
 export MPI_HOME=${MPICH_DIR}

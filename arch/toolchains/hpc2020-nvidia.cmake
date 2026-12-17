@@ -1,8 +1,17 @@
 ####################################################################
-# OpenMP FLAGS
+# COMPILER
 ####################################################################
 
-# NB: these are never used by ifs-source
+set( ECBUILD_FIND_MPI ON )
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+
+set(CMAKE_C_COMPILER nvc)
+set(CMAKE_CXX_COMPILER nvc++)
+set(CMAKE_Fortran_COMPILER nvfortran)
+
+####################################################################
+# OpenMP FLAGS
+####################################################################
 
 set( OpenMP_C_FLAGS             "-mp -mp=bind,allcores,numa" )
 set( OpenMP_CXX_FLAGS           "-mp -mp=bind,allcores,numa" )
@@ -12,7 +21,9 @@ set( OpenMP_Fortran_FLAGS       "-mp -mp=bind,allcores,numa" )
 # OpenAcc FLAGS
 ####################################################################
 
-set( OpenACC_Fortran_FLAGS "-acc=gpu -gpu=lineinfo,fastmath,rdc" )
+set( OpenACC_Fortran_FLAGS "-acc=gpu -gpu=gvmode,lineinfo,fastmath,rdc" )
+# set( OpenACC_Fortran_FLAGS "${OpenACC_Fortran_FLAGS} -cuda" )
+# set( OpenACC_Fortran_FLAGS "${OpenACC_Fortran_FLAGS} -Minfo" )
 
 ####################################################################
 # COMMON FLAGS
@@ -21,14 +32,22 @@ set( OpenACC_Fortran_FLAGS "-acc=gpu -gpu=lineinfo,fastmath,rdc" )
 set(ECBUILD_Fortran_FLAGS "-fpic")
 set(ECBUILD_Fortran_FLAGS "${ECBUILD_Fortran_FLAGS} -Mframe")
 set(ECBUILD_Fortran_FLAGS "${ECBUILD_Fortran_FLAGS} -Mbyteswapio")
+set(ECBUILD_Fortran_FLAGS "${ECBUILD_Fortran_FLAGS} -Mstack_arrays")
 set(ECBUILD_Fortran_FLAGS "${ECBUILD_Fortran_FLAGS} -Mrecursive")
+set(ECBUILD_Fortran_FLAGS "${ECBUILD_Fortran_FLAGS} -Ktrap=fp")
 set(ECBUILD_Fortran_FLAGS "${ECBUILD_Fortran_FLAGS} -Kieee")
 set(ECBUILD_Fortran_FLAGS "${ECBUILD_Fortran_FLAGS} -Mdaz")
 
-set( ECBUILD_Fortran_FLAGS_BIT "-O2 -gopt -Mstack_arrays" )
+## set(IFS_Fortran_FLAGS "${IFS_Fortran_FLAGS} -Mframe")
+## set(IFS_Fortran_FLAGS "${IFS_Fortran_FLAGS} -Mstack_arrays")
+## set(IFS_Fortran_FLAGS "${IFS_Fortran_FLAGS} -Mrecursive")
+## set(IFS_Fortran_FLAGS "${IFS_Fortran_FLAGS} -Mdaz")
+
+set( ECBUILD_Fortran_FLAGS_BIT "-O2 -gopt" )
 set( ECBUILD_Fortran_FLAGS_DEBUG "-O0 -g -C -Mchkstk -Mcoff -Mdwarf1 -Mdwarf2 -Mdwarf3 -Melf -traceback" )
-set( ECBUILD_C_FLAGS_BIT "-O2 -gopt -traceback" )
-set( ECBUILD_CXX_FLAGS_BIT "-O2 -gopt" )
+
+set( ECBUILD_C_FLAGS "-O2 -gopt -traceback" )
+set( ECBUILD_CXX_FLAGS "-O2 -gopt" )
 
 # If a Python interpreter is already visible on PATH when the toolchain file is
 # loaded, set hints to use that version.

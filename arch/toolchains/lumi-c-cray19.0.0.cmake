@@ -19,7 +19,11 @@ set( OpenMP_craymp_LIBRARY    "craymp" )
 set(ECBUILD_Fortran_FLAGS "${ECBUILD_Fortran_FLAGS}")
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wno-implicit-function-declaration")
 
-set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -fuse-ld=bfd")
+# IFS-5004: Add -flibsci-libs=provided to disable the automatic linking against
+# the Cray libsci library.
+# For some reason `-flibsci-libs=provided` works nicely while 
+# `-f libsci-libs=provided` causes build failures. 
+set(ECBUILD_SHARED_LINKER_FLAGS "${ECBUILD_SHARED_LINKER_FLAGS} -fuse-ld=bfd -flibsci-libs=provided")
 set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -Wl,--no-relax -lhugetlbfs -fuse-ld=bfd")
 
 ###################################################################

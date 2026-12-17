@@ -1,33 +1,31 @@
-# Source me to get the correct configure/build/run environment
+set( CMAKE_POSITION_INDEPENDENT_CODE ON CACHE STRING "" )
 
-# Store tracing and disable (module is *way* too verbose)
-{ tracing_=${-//[^x]/}; set +x; } 2>/dev/null
+####################################################################
+# OpenMP
+####################################################################
 
-module_load() {
-  echo "+ module load $1"
-  if [ "${2:-""}" == "ECBUNDLE_CONFIGURE_ONLY" ]; then
-    if [ -n "${ECBUNDLE_CONFIGURE:-""}" ]; then
-      module load $1
-    else
-      echo " WARNING: Module $1 not loaded (only during configuration)"
-    fi
-  else
-    module load $1
-  fi
-}
-module_unload() {
-  echo "+ module unload $1"
-  module unload $1
-}
+set( OpenMP_C_FLAGS           "-fopenmp" )
+set( OpenMP_CXX_FLAGS         "-fopenmp" )
+set( OpenMP_Fortran_FLAGS     "-fopenmp" )
+set( OpenMP_C_LIB_NAMES       "craymp" )
+set( OpenMP_CXX_LIB_NAMES     "craymp" )
+set( OpenMP_Fortran_LIB_NAMES "craymp" )
+set( OpenMP_craymp_LIBRARY    "craymp" )
 
-# Unload to be certain
-module_purge() {
-  echo "+ module purge"
-  module --force purge
+####################################################################
+# General Flags (add to default)
+####################################################################
 
-  # Reload the basic LUMI (system settings) module.
-  module_load init-lumi
-}
+set(ECBUILD_Fortran_FLAGS "${ECBUILD_Fortran_FLAGS}")
+set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wno-implicit-function-declaration")
+set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -fuse-ld=bfd")
+set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -Wl,--no-relax -lhugetlbfs -fuse-ld=bfd")
+###################################################################
+# Libraries
+###################################################################
+
+set( BLAS_LIBRARIES   "$ENV{CRAY_LIBSCI}" CACHE STRING "BLAS_LIBRARIES" FORCE )
+set( LAPACK_LIBRARIES "$ENV{CRAY_LIBSCI}" CACHE STRING "LAPACK_LIBRARIES" FORCE )
 
 # Unload all modules to be certain
 [[ ${IFS_RUNTIME_ENV:-unset} == "unset" ]] && module_purge
