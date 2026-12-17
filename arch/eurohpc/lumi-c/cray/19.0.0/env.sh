@@ -61,7 +61,7 @@ module_load cray-netcdf/4.9.0.11
 
 # IFS-4903: Use the non-OpenMP libsci library to avoid linking issues with
 # serial and threaded libsci libraries being used at the same time.
-export CRAY_LIBSCI=${CRAY_LIBSCI_PREFIX_DIR}/lib/libsci_cray.so
+export CRAY_LIBSCI=${CRAY_LIBSCI_PREFIX_DIR}/lib/libsci_cray_mp.so
 
 _FFTW_ROOT=${FFTW_ROOT}
 _HDF5_ROOT=${CRAY_HDF5_PREFIX}
@@ -76,11 +76,6 @@ module_unload craype-accel-host
 export FFTW_ROOT=${_FFTW_ROOT}
 export HDF5_ROOT=${_HDF5_ROOT}
 export NETCDF_ROOT=${_NETCDF_ROOT}
-
-# IFS-4903: Use the broadwell code path in the libsci library. Using the
-# native ones can cause spurious floating point exceptions in some LAPACK calls.
-# The reason is unknown at the moment, might be some AVX instructions.
-export LIBSCI_ARCH_OVERRIDE=broadwell
 
 # Export environment variable3s
 export MPI_HOME=${MPICH_DIR}
